@@ -1,0 +1,49 @@
+{
+  "annotations": {
+    "changelogDate": "20231204151414"
+  },
+  "applications": ["datastock"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nombre",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength", "unique"],
+      "fieldValidateRulesMaxlength": "200"
+    }
+  ],
+  "name": "Sitio",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "productoSitio",
+      "otherEntityRelationshipName": "sitio",
+      "relationshipName": "productosSitio",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "cuentaSitio",
+      "otherEntityRelationshipName": "sitio",
+      "relationshipName": "cuentasSitio",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "remision",
+      "otherEntityRelationshipName": "sitioDestino",
+      "relationshipName": "remisionesDestino",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "traslado",
+      "otherEntityRelationshipName": "sitioDestino",
+      "relationshipName": "trasladosDestino",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

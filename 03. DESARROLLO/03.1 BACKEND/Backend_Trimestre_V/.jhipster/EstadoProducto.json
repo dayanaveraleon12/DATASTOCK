@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "changelogDate": "20231204150914"
+  },
+  "applications": ["datastock"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "tipoEstado",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength", "unique"],
+      "fieldValidateRulesMaxlength": "50"
+    }
+  ],
+  "name": "EstadoProducto",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "productoSitio",
+      "otherEntityRelationshipName": "estadoProducto",
+      "relationshipName": "productosSitio",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}
