@@ -28,33 +28,46 @@ application {
   entities *
 }
 
+// ========================== ===========================
+// ENUMS
+// =====================================================
+
+// Activo / Inactivo (categoria, marca, producto)
+enum EstadoDisponiblidad {
+  ACTIVO(Activo),
+  INACTIVO(Inactivo)
+}
+
+// Estado de la operacion del codigo (remision)
 enum EstadoOperacion {
-  PENDIENTE,
-  ACEPTADA,
-  RECHAZADA
+  PENDIENTE(Pendiente),
+  ACEPTADA(Aceptada),
+  RECHAZADA(Rechazada)
 }
 
-enum EstadoDisponibilidad {
-  ACTIVO,
-  INACTIVO
+// =====================================================
+// PAQUETE AUTORIA
+// =====================================================
+
+// La tabla "autorizacion" del diagrama se genera sola
+// con la relacion ManyToMany entre Usuario y Rol.
+
+entity Rol {
+  nombre String required maxlength(50) unique
 }
 
-enum EstadoCategoria {
-  ACTIVO,
-  INACTIVO
-}
-
-enum EstadoMarca {
-  ACTIVO,
-  INACTIVO
+entity Usuario {
+  correoElectronico String required maxlength(50) unique
+  contrasenia String required maxlength(255)
+  tokenCambioContrasenia Integer min(0) max(99999)
 }
 
 entity TipoDocumento {
-  tipoDocumento String required maxlength(50) unique
+  tipoDocumento String required maxlength(20) unique
 }
 
 entity Cuenta {
-  numeroDocumento String required maxlength(10) unique
+  numeroDocumento String required maxlength(20) unique
   primerNombre String required maxlength(20)
   segundoNombre String maxlength(20)
   primerApellido String required maxlength(20)
@@ -62,18 +75,22 @@ entity Cuenta {
   numeroCelular String required maxlength(20)
   eps String required maxlength(30)
   contactoEmergencia String required maxlength(20)
-  parentezcoEmergencia String required maxlength(20)
+  parentescoEmergencia String required maxlength(20)
   nombreEmergencia String required maxlength(20)
 }
 
+// =====================================================
+// PAQUETE MERCANCIA
+// =====================================================
+
 entity Categoria {
   nombre String required maxlength(100) unique
-  estadoCategoria EstadoCategoria required
+  estadoCategoria EstadoDisponiblidad required
 }
 
 entity Marca {
   marca String required maxlength(50) unique
-  estadoMarca EstadoMarca required
+  estadoMarca EstadoDisponiblidad required
 }
 
 entity Presentacion {
@@ -84,27 +101,42 @@ entity EstadoProducto {
   tipoEstado String required maxlength(50) unique
 }
 
-entity Sitio {
-  nombre String required maxlength(200) unique
-}
-
 entity Producto {
   nombreEspecificacion String required maxlength(200) unique
-  estadoDisponibilidad EstadoDisponibilidad required
+  estadoDisponibilidad EstadoDisponiblidad required
 }
 
+// El unique compuesto uk_producto__codigo_lote (producto + codigoLote)
+// JDL no lo permite: agregalo a mano en el changelog de Liquibase.
 entity Lote {
   fechaIngreso LocalDate required
   fechaVencimiento LocalDate required
-  facturaProveedor String required maxlength(255)
   codigoLote String required maxlength(100)
+  facturaProveedor String required maxlength(255)
   cantidadIngresada Integer required
   descripcion String maxlength(255)
 }
 
+// El unique compuesto uk_producto_sitio (producto + sitio + lote)
+// tambien se agrega a mano en Liquibase.
 entity ProductoSitio {
   cantidadSitio Integer required
 }
+
+entity ProductoSitioSalida {
+}
+
+// =====================================================
+// PAQUETE LUGAR
+// =====================================================
+
+entity Sitio {
+  nombre String required maxlength(200) unique
+}
+
+// =====================================================
+// PAQUETE LOGISTICA
+// =====================================================
 
 entity CuentaSitio {
 }
@@ -119,16 +151,16 @@ entity Remision {
   cantidadRemitida Integer required
 }
 
-entity MotivoSalida {
-  tipoMotivo String required maxlength(150) unique
-}
-
 entity Traslado {
-  cantidadTraslado Integer required
+  cantidadTrasladado Integer required
   descripcion String maxlength(150)
 }
 
 entity TrasladoProductoSitio {
+}
+
+entity MotivoSalida {
+  tipoMotivo String required maxlength(150) unique
 }
 
 entity Salida {
@@ -140,51 +172,71 @@ entity Salida {
   observaciones String maxlength(150)
 }
 
-entity ProductoSitioSalida {
+// =====================================================
+// RELACIONES
+// =====================================================
+
+relationship ManyToMany {
+  // autorizacion (id_rol, id_usuario)
+  Usuario{roles(nombre)} to Rol{usuarios(correoElectronico)}
 }
 
-// ------------ RELACIONES ------------
-
 relationship OneToOne {
-  Cuenta{usuario(login) required} to User with builtInEntity
+  // cuenta.id_usuario es unico
+  Cuenta{usuario(correoElectronico) required} to Usuario
 }
 
 relationship ManyToOne {
-  Cuenta{tipoDocumento(tipoDocumento) required} to TipoDocumento{cuenta}
+  // ---- Cuenta ----
+  Cuenta{tipoDocumento(tipoDocumento) required} to TipoDocumento{cuentas}
 
-  Producto{categoria(nombre) required} to Categoria{producto}
-  Producto{presentacion(tipoPresentacion) required} to Presentacion{producto}
-  Producto{marca(marca) required} to Marca{producto}
+  // ---- Producto ----
+  Producto{categoria(nombre) required} to Categoria{productos}
+  Producto{presentacion(tipoPresentacion) required} to Presentacion{productos}
+  Producto{marca(marca) required} to Marca{productos}
 
-  Lote{producto(nombreEspecificacion) required} to Producto{lote}
+  // ---- Lote ----
+  Lote{producto(nombreEspecificacion) required} to Producto{lotes}
 
-  ProductoSitio{producto(nombreEspecificacion) required} to Producto{productoSitio}
-  ProductoSitio{sitio(nombre) required} to Sitio{productoSitio}
-  ProductoSitio{lote(codigoLote) required} to Lote{productoSitio}
-  ProductoSitio{estadoProducto(tipoEstado) required} to EstadoProducto{productoSitio}
+  // ---- ProductoSitio ----
+  ProductoSitio{producto(nombreEspecificacion) required} to Producto{productosSitio}
+  ProductoSitio{sitio(nombre) required} to Sitio{productosSitio}
+  ProductoSitio{lote(codigoLote) required} to Lote{productosSitio}
+  ProductoSitio{estadoProducto(tipoEstado) required} to EstadoProducto{productosSitio}
 
-  CuentaSitio{cuenta(numeroDocumento) required} to Cuenta{cuentaSitio}
-  CuentaSitio{sitio(nombre) required} to Sitio{cuentaSitio}
+  // ---- CuentaSitio ----
+  CuentaSitio{cuenta(numeroDocumento) required} to Cuenta{cuentasSitio}
+  CuentaSitio{sitio(nombre) required} to Sitio{cuentasSitio}
 
-  Codigo{cuentaSitio required} to CuentaSitio{codigo}
+  // ---- Codigo ----
+  Codigo{cuentaSitio required} to CuentaSitio{codigos}
 
-  Remision{productoSitio required} to ProductoSitio{remision}
-  Remision{codigo(codigo) required} to Codigo{remision}
-  Remision{sitioDestino(nombre) required} to Sitio{remision}
+  // ---- Remision ----
+  Remision{productoSitio required} to ProductoSitio{remisiones}
+  Remision{codigo(codigo) required} to Codigo{remisiones}
+  Remision{sitioDestino(nombre) required} to Sitio{remisionesDestino}
 
-  Traslado{cuentaSitio required} to CuentaSitio{traslado}
-  Traslado{sitioDestino(nombre) required} to Sitio{traslado}
-  Traslado{codigo(codigo) required} to Codigo{traslado}
+  // ---- Traslado ----
+  Traslado{cuentaSitio required} to CuentaSitio{traslados}
+  Traslado{sitioDestino(nombre) required} to Sitio{trasladosDestino}
+  Traslado{codigo(codigo) required} to Codigo{traslados}
 
-  TrasladoProductoSitio{traslado required} to Traslado{trasladoProductoSitio}
-  TrasladoProductoSitio{productoSitio required} to ProductoSitio{trasladoProductoSitio}
+  // ---- TrasladoProductoSitio ----
+  TrasladoProductoSitio{traslado required} to Traslado{trasladosProductoSitio}
+  TrasladoProductoSitio{productoSitio required} to ProductoSitio{trasladosProductoSitio}
 
-  Salida{cuentaSitio required} to CuentaSitio{salida}
-  Salida{motivoSalida(tipoMotivo) required} to MotivoSalida{salida}
+  // ---- Salida ----
+  Salida{cuentaSitio required} to CuentaSitio{salidas}
+  Salida{motivoSalida(tipoMotivo) required} to MotivoSalida{salidas}
 
-  ProductoSitioSalida{productoSitio required} to ProductoSitio{productoSitioSalida}
-  ProductoSitioSalida{salida required} to Salida{productoSitioSalida}
+  // ---- ProductoSitioSalida ----
+  ProductoSitioSalida{productoSitio required} to ProductoSitio{productosSitioSalida}
+  ProductoSitioSalida{salida required} to Salida{productosSitioSalida}
 }
+
+// =====================================================
+// OPCIONES
+// =====================================================
 
 dto * with mapstruct
 service * with serviceImpl
