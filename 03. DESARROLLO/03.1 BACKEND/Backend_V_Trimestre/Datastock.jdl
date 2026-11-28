@@ -1,0 +1,191 @@
+application {
+  config {
+    baseName datastock
+    applicationType monolith
+    packageName com.mycompany.datastock
+    authenticationType jwt
+    databaseType sql
+    devDatabaseType postgresql
+    prodDatabaseType postgresql
+    cacheProvider no
+    buildTool maven
+    clientFramework react
+    enableTranslation false
+    nativeLanguage es
+    languages [es]
+    websocket false
+    testFrameworks [cucumber]
+    jhiPrefix datastock
+    reactive false
+    serverPort 8080
+    searchEngine false
+    clientTheme cyborg
+    clientThemeVariant primary
+    dtoSuffix DTO
+    skipClient false
+    skipServer false
+  }
+  entities *
+}
+
+enum EstadoOperacion {
+  PENDIENTE,
+  ACEPTADA,
+  RECHAZADA
+}
+
+enum EstadoDisponibilidad {
+  ACTIVO,
+  INACTIVO
+}
+
+enum EstadoCategoria {
+  ACTIVO,
+  INACTIVO
+}
+
+enum EstadoMarca {
+  ACTIVO,
+  INACTIVO
+}
+
+entity TipoDocumento {
+  tipoDocumento String required maxlength(50) unique
+}
+
+entity Cuenta {
+  numeroDocumento String required maxlength(10) unique
+  primerNombre String required maxlength(20)
+  segundoNombre String maxlength(20)
+  primerApellido String required maxlength(20)
+  segundoApellido String maxlength(20)
+  numeroCelular String required maxlength(20)
+  eps String required maxlength(30)
+  contactoEmergencia String required maxlength(20)
+  parentezcoEmergencia String required maxlength(20)
+  nombreEmergencia String required maxlength(20)
+}
+
+entity Categoria {
+  nombre String required maxlength(100) unique
+  estadoCategoria EstadoCategoria required
+}
+
+entity Marca {
+  marca String required maxlength(50) unique
+  estadoMarca EstadoMarca required
+}
+
+entity Presentacion {
+  tipoPresentacion String required maxlength(50) unique
+}
+
+entity EstadoProducto {
+  tipoEstado String required maxlength(50) unique
+}
+
+entity Sitio {
+  nombre String required maxlength(200) unique
+}
+
+entity Producto {
+  nombreEspecificacion String required maxlength(200) unique
+  estadoDisponibilidad EstadoDisponibilidad required
+}
+
+entity Lote {
+  fechaIngreso LocalDate required
+  fechaVencimiento LocalDate required
+  facturaProveedor String required maxlength(255)
+  codigoLote String required maxlength(100)
+  cantidadIngresada Integer required
+  descripcion String maxlength(255)
+}
+
+entity ProductoSitio {
+  cantidadSitio Integer required
+}
+
+entity CuentaSitio {
+}
+
+entity Codigo {
+  fechaRemision LocalDate required
+  codigo String required maxlength(255) unique
+  estadoOperacion EstadoOperacion required
+}
+
+entity Remision {
+  cantidadRemitida Integer required
+}
+
+entity MotivoSalida {
+  tipoMotivo String required maxlength(150) unique
+}
+
+entity Traslado {
+  cantidadTraslado Integer required
+  descripcion String maxlength(150)
+}
+
+entity TrasladoProductoSitio {
+}
+
+entity Salida {
+  fechaCarga LocalDate required
+  nombreExcel String required maxlength(255)
+  archivoExcel String required maxlength(255)
+  cantidadASacar Integer required
+  respaldoImagen String maxlength(255)
+  observaciones String maxlength(150)
+}
+
+entity ProductoSitioSalida {
+}
+
+// ------------ RELACIONES ------------
+
+relationship OneToOne {
+  Cuenta{usuario(login) required} to User with builtInEntity
+}
+
+relationship ManyToOne {
+  Cuenta{tipoDocumento(tipoDocumento) required} to TipoDocumento{cuenta}
+
+  Producto{categoria(nombre) required} to Categoria{producto}
+  Producto{presentacion(tipoPresentacion) required} to Presentacion{producto}
+  Producto{marca(marca) required} to Marca{producto}
+
+  Lote{producto(nombreEspecificacion) required} to Producto{lote}
+
+  ProductoSitio{producto(nombreEspecificacion) required} to Producto{productoSitio}
+  ProductoSitio{sitio(nombre) required} to Sitio{productoSitio}
+  ProductoSitio{lote(codigoLote) required} to Lote{productoSitio}
+  ProductoSitio{estadoProducto(tipoEstado) required} to EstadoProducto{productoSitio}
+
+  CuentaSitio{cuenta(numeroDocumento) required} to Cuenta{cuentaSitio}
+  CuentaSitio{sitio(nombre) required} to Sitio{cuentaSitio}
+
+  Codigo{cuentaSitio required} to CuentaSitio{codigo}
+
+  Remision{productoSitio required} to ProductoSitio{remision}
+  Remision{codigo(codigo) required} to Codigo{remision}
+  Remision{sitioDestino(nombre) required} to Sitio{remision}
+
+  Traslado{cuentaSitio required} to CuentaSitio{traslado}
+  Traslado{sitioDestino(nombre) required} to Sitio{traslado}
+  Traslado{codigo(codigo) required} to Codigo{traslado}
+
+  TrasladoProductoSitio{traslado required} to Traslado{trasladoProductoSitio}
+  TrasladoProductoSitio{productoSitio required} to ProductoSitio{trasladoProductoSitio}
+
+  Salida{cuentaSitio required} to CuentaSitio{salida}
+  Salida{motivoSalida(tipoMotivo) required} to MotivoSalida{salida}
+
+  ProductoSitioSalida{productoSitio required} to ProductoSitio{productoSitioSalida}
+  ProductoSitioSalida{salida required} to Salida{productoSitioSalida}
+}
+
+dto * with mapstruct
+service * with serviceImpl
+paginate * with pagination
