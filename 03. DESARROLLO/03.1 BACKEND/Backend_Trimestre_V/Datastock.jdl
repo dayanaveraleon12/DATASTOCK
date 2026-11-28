@@ -176,7 +176,8 @@ entity Salida {
 
 relationship OneToOne {
   // cuenta.id_usuario es unico -> apunta al User propio de JHipster
-  Cuenta{user(email) required} to User with buildInEntity
+  Cuenta{user(email) required} to User with builtInEntity
+
 }
 
 relationship ManyToOne {
