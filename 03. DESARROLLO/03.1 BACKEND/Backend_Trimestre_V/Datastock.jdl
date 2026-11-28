@@ -28,12 +28,12 @@ application {
   entities *
 }
 
-// ========================== ===========================
+// =====================================================
 // ENUMS
 // =====================================================
 
 // Activo / Inactivo (categoria, marca, producto)
-enum EstadoDisponiblidad {
+enum EstadoRegistro {
   ACTIVO(Activo),
   INACTIVO(Inactivo)
 }
@@ -49,25 +49,23 @@ enum EstadoOperacion {
 // PAQUETE AUTORIA
 // =====================================================
 
-// La tabla "autorizacion" del diagrama se genera sola
-// con la relacion ManyToMany entre Usuario y Rol.
-
-entity Rol {
-  nombre String required maxlength(50) unique
-}
-
-entity Usuario {
-  correoElectronico String required maxlength(50) unique
-  contrasenia String required maxlength(255)
-  tokenCambioContrasenia Integer min(0) max(99999)
-}
+// NO se crean las entidades Rol, Usuario ni Autorizacion: JHipster ya
+// trae su propio User (jhi_user) y Authority (jhi_authority) con la
+// tabla intermedia jhi_user_authority. Equivalencias con el diagrama:
+//   usuario.correo_electronico        -> jhi_user.email
+//   usuario.contrasenia               -> jhi_user.password_hash
+//   usuario.token_cambio_contrasenia  -> jhi_user.reset_key (+ reset_date)
+//   rol.nombre                        -> jhi_authority.name (ROLE_ADMIN, ROLE_USER...)
+//   autorizacion                      -> jhi_user_authority
 
 entity TipoDocumento {
-  tipoDocumento String required maxlength(20) unique
+  tipoDocumento String required maxlength(50) unique
 }
 
+// El unique compuesto uk_documento (tipoDocumento + numeroDocumento)
+// JDL no lo permite: agregalo a mano en el changelog de Liquibase.
 entity Cuenta {
-  numeroDocumento String required maxlength(20) unique
+  numeroDocumento String required maxlength(10)
   primerNombre String required maxlength(20)
   segundoNombre String maxlength(20)
   primerApellido String required maxlength(20)
@@ -85,12 +83,12 @@ entity Cuenta {
 
 entity Categoria {
   nombre String required maxlength(100) unique
-  estadoCategoria EstadoDisponiblidad required
+  estadoCategoria EstadoRegistro required
 }
 
 entity Marca {
   marca String required maxlength(50) unique
-  estadoMarca EstadoDisponiblidad required
+  estadoMarca EstadoRegistro required
 }
 
 entity Presentacion {
@@ -103,7 +101,7 @@ entity EstadoProducto {
 
 entity Producto {
   nombreEspecificacion String required maxlength(200) unique
-  estadoDisponibilidad EstadoDisponiblidad required
+  estadoDisponibilidad EstadoRegistro required
 }
 
 // El unique compuesto uk_producto__codigo_lote (producto + codigoLote)
@@ -117,7 +115,7 @@ entity Lote {
   descripcion String maxlength(255)
 }
 
-// El unique compuesto uk_producto_sitio (producto + sitio + lote)
+// El unique compuesto uk_producto_sitio (producto + sitio + lote + estadoProducto)
 // tambien se agrega a mano en Liquibase.
 entity ProductoSitio {
   cantidadSitio Integer required
@@ -176,14 +174,9 @@ entity Salida {
 // RELACIONES
 // =====================================================
 
-relationship ManyToMany {
-  // autorizacion (id_rol, id_usuario)
-  Usuario{roles(nombre)} to Rol{usuarios(correoElectronico)}
-}
-
 relationship OneToOne {
-  // cuenta.id_usuario es unico
-  Cuenta{usuario(correoElectronico) required} to Usuario
+  // cuenta.id_usuario es unico -> apunta al User propio de JHipster
+  Cuenta{user(email) required} to User
 }
 
 relationship ManyToOne {
