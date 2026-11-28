@@ -1,0 +1,77 @@
+{
+  "annotations": {
+    "changelogDate": "20231204151214"
+  },
+  "applications": ["datastock"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "cantidadSitio",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "ProductoSitio",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "nombreEspecificacion",
+      "otherEntityName": "producto",
+      "otherEntityRelationshipName": "productosSitio",
+      "relationshipName": "producto",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "nombre",
+      "otherEntityName": "sitio",
+      "otherEntityRelationshipName": "productosSitio",
+      "relationshipName": "sitio",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "codigoLote",
+      "otherEntityName": "lote",
+      "otherEntityRelationshipName": "productosSitio",
+      "relationshipName": "lote",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "tipoEstado",
+      "otherEntityName": "estadoProducto",
+      "otherEntityRelationshipName": "productosSitio",
+      "relationshipName": "estadoProducto",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "remision",
+      "otherEntityRelationshipName": "productoSitio",
+      "relationshipName": "remisiones",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "trasladoProductoSitio",
+      "otherEntityRelationshipName": "productoSitio",
+      "relationshipName": "trasladosProductoSitio",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "productoSitioSalida",
+      "otherEntityRelationshipName": "productoSitio",
+      "relationshipName": "productosSitioSalida",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}
