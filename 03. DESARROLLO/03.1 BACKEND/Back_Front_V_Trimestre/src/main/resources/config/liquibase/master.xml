@@ -43,5 +43,6 @@
     <include file="config/liquibase/changelog/20231204151914_added_entity_constraints_TrasladoProductoSitio.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20231204152114_added_entity_constraints_Salida.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <include file="config/liquibase/changelog/20261128000001_added_real_data.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

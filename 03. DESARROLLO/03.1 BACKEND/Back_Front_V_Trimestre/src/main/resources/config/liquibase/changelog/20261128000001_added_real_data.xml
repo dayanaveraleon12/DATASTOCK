@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Data real del proyecto (sin context: corre siempre). CSV en config/liquibase/data.
+         El ORDEN importa por las llaves foraneas. -->
+
+    <changeSet id="20261128000001-tipo_documento" author="equipo">
+        <loadData
+                  file="config/liquibase/data/tipo_documento.csv"
+                  separator=";"
+                  tableName="tipo_documento"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="tipo_documento" type="string"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-categoria" author="equipo">
+        <loadData
+                  file="config/liquibase/data/categoria.csv"
+                  separator=";"
+                  tableName="categoria"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="nombre" type="string"/>
+            <column name="estado_categoria" type="string"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-marca" author="equipo">
+        <loadData
+                  file="config/liquibase/data/marca.csv"
+                  separator=";"
+                  tableName="marca"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="marca" type="string"/>
+            <column name="estado_marca" type="string"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-presentacion" author="equipo">
+        <loadData
+                  file="config/liquibase/data/presentacion.csv"
+                  separator=";"
+                  tableName="presentacion"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="tipo_presentacion" type="string"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-estado_producto" author="equipo">
+        <loadData
+                  file="config/liquibase/data/estado_producto.csv"
+                  separator=";"
+                  tableName="estado_producto"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="tipo_estado" type="string"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-producto" author="equipo">
+        <loadData
+                  file="config/liquibase/data/producto.csv"
+                  separator=";"
+                  tableName="producto"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="nombre_especificacion" type="string"/>
+            <column name="estado_disponibilidad" type="string"/>
+            <column name="categoria_id" type="numeric"/>
+            <column name="presentacion_id" type="numeric"/>
+            <column name="marca_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-sitio" author="equipo">
+        <loadData
+                  file="config/liquibase/data/sitio.csv"
+                  separator=";"
+                  tableName="sitio"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="nombre" type="string"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-motivo_salida" author="equipo">
+        <loadData
+                  file="config/liquibase/data/motivo_salida.csv"
+                  separator=";"
+                  tableName="motivo_salida"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="tipo_motivo" type="string"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-datastock_authority" author="equipo">
+        <loadData
+                  file="config/liquibase/data/authority_roles.csv"
+                  separator=";"
+                  tableName="datastock_authority"
+                  usePreparedStatements="true">
+            <column name="name" type="string"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-datastock_user" author="equipo">
+        <loadData
+                  file="config/liquibase/data/user_empleados.csv"
+                  separator=";"
+                  tableName="datastock_user"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="login" type="string"/>
+            <column name="password_hash" type="string"/>
+            <column name="first_name" type="string"/>
+            <column name="last_name" type="string"/>
+            <column name="email" type="string"/>
+            <column name="image_url" type="string"/>
+            <column name="activated" type="boolean"/>
+            <column name="lang_key" type="string"/>
+            <column name="created_by" type="string"/>
+            <column name="last_modified_by" type="string"/>
+            <column name="created_date" type="timestamp"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-datastock_user_authority" author="equipo">
+        <loadData
+                  file="config/liquibase/data/user_authority_empleados.csv"
+                  separator=";"
+                  tableName="datastock_user_authority"
+                  usePreparedStatements="true">
+            <column name="user_id" type="numeric"/>
+            <column name="authority_name" type="string"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-cuenta" author="equipo">
+        <loadData
+                  file="config/liquibase/data/cuenta.csv"
+                  separator=";"
+                  tableName="cuenta"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="numero_documento" type="string"/>
+            <column name="primer_nombre" type="string"/>
+            <column name="segundo_nombre" type="string"/>
+            <column name="primer_apellido" type="string"/>
+            <column name="segundo_apellido" type="string"/>
+            <column name="numero_celular" type="string"/>
+            <column name="eps" type="string"/>
+            <column name="contacto_emergencia" type="string"/>
+            <column name="parentesco_emergencia" type="string"/>
+            <column name="nombre_emergencia" type="string"/>
+            <column name="user_id" type="numeric"/>
+            <column name="tipo_documento_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-cuenta_sitio" author="equipo">
+        <loadData
+                  file="config/liquibase/data/cuenta_sitio.csv"
+                  separator=";"
+                  tableName="cuenta_sitio"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="cuenta_id" type="numeric"/>
+            <column name="sitio_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-lote" author="equipo">
+        <loadData
+                  file="config/liquibase/data/lote.csv"
+                  separator=";"
+                  tableName="lote"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="fecha_ingreso" type="date"/>
+            <column name="fecha_vencimiento" type="date"/>
+            <column name="codigo_lote" type="string"/>
+            <column name="factura_proveedor" type="string"/>
+            <column name="cantidad_ingresada" type="numeric"/>
+            <column name="descripcion" type="string"/>
+            <column name="producto_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-producto_sitio" author="equipo">
+        <loadData
+                  file="config/liquibase/data/producto_sitio.csv"
+                  separator=";"
+                  tableName="producto_sitio"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="cantidad_sitio" type="numeric"/>
+            <column name="producto_id" type="numeric"/>
+            <column name="sitio_id" type="numeric"/>
+            <column name="lote_id" type="numeric"/>
+            <column name="estado_producto_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-codigo" author="equipo">
+        <loadData
+                  file="config/liquibase/data/codigo.csv"
+                  separator=";"
+                  tableName="codigo"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="fecha_remision" type="date"/>
+            <column name="codigo" type="string"/>
+            <column name="estado_operacion" type="string"/>
+            <column name="cuenta_sitio_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-remision" author="equipo">
+        <loadData
+                  file="config/liquibase/data/remision.csv"
+                  separator=";"
+                  tableName="remision"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="cantidad_remitida" type="numeric"/>
+            <column name="producto_sitio_id" type="numeric"/>
+            <column name="codigo_id" type="numeric"/>
+            <column name="sitio_destino_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-traslado" author="equipo">
+        <loadData
+                  file="config/liquibase/data/traslado.csv"
+                  separator=";"
+                  tableName="traslado"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="cantidad_trasladado" type="numeric"/>
+            <column name="descripcion" type="string"/>
+            <column name="cuenta_sitio_id" type="numeric"/>
+            <column name="sitio_destino_id" type="numeric"/>
+            <column name="codigo_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-traslado_producto_sitio" author="equipo">
+        <loadData
+                  file="config/liquibase/data/traslado_producto_sitio.csv"
+                  separator=";"
+                  tableName="traslado_producto_sitio"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="traslado_id" type="numeric"/>
+            <column name="producto_sitio_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-salida" author="equipo">
+        <loadData
+                  file="config/liquibase/data/salida.csv"
+                  separator=";"
+                  tableName="salida"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="fecha_carga" type="date"/>
+            <column name="nombre_excel" type="string"/>
+            <column name="archivo_excel" type="string"/>
+            <column name="cantidad_a_sacar" type="numeric"/>
+            <column name="respaldo_imagen" type="string"/>
+            <column name="observaciones" type="string"/>
+            <column name="cuenta_sitio_id" type="numeric"/>
+            <column name="motivo_salida_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+    <changeSet id="20261128000001-producto_sitio_salida" author="equipo">
+        <loadData
+                  file="config/liquibase/data/producto_sitio_salida.csv"
+                  separator=";"
+                  tableName="producto_sitio_salida"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="producto_sitio_id" type="numeric"/>
+            <column name="salida_id" type="numeric"/>
+        </loadData>
+    </changeSet>
+
+</databaseChangeLog>
