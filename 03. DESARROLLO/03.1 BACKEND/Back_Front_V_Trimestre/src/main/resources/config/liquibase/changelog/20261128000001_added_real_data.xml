@@ -128,8 +128,15 @@
             <column name="lang_key" type="string"/>
             <column name="created_by" type="string"/>
             <column name="last_modified_by" type="string"/>
-            <column name="created_date" type="timestamp"/>
         </loadData>
+    </changeSet>
+
+    <!-- created_date queda con la fecha/hora actual para los usuarios nuevos -->
+    <changeSet id="20261128000001-datastock_user-created_date" author="equipo">
+        <update tableName="datastock_user">
+            <column name="created_date" valueComputed="${now}"/>
+            <where>created_date IS NULL</where>
+        </update>
     </changeSet>
 
     <changeSet id="20261128000001-datastock_user_authority" author="equipo">
