@@ -21,7 +21,7 @@
                 <constraints nullable="false" />
             </column>
             <column name="codigo_lote" type="varchar(100)">
-                <constraints nullable="false" />
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_producto__codigo_lote" />
             </column>
             <column name="factura_proveedor" type="varchar(255)">
                 <constraints nullable="false" />
@@ -33,7 +33,7 @@
                 <constraints nullable="true" />
             </column>
             <column name="producto_id" type="bigint">
-                <constraints nullable="false" />
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_producto__codigo_lote" />
             </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
         </createTable>

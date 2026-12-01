@@ -31,6 +31,10 @@
             </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
         </createTable>
+        <addUniqueConstraint
+            tableName="producto_sitio"
+            columnNames="producto_id,sitio_id,lote_id"
+            constraintName="uk_producto_sitio"/>
     </changeSet>
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->

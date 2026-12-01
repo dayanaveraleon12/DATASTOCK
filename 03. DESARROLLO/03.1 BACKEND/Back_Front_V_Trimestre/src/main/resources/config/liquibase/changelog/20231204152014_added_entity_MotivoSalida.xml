@@ -15,7 +15,7 @@
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="tipo_motivo" type="varchar(150)">
-                <constraints nullable="false" unique="true" uniqueConstraintName="ux_motivo_salida__tipo_motivo" />
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_motivo" />
             </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
         </createTable>

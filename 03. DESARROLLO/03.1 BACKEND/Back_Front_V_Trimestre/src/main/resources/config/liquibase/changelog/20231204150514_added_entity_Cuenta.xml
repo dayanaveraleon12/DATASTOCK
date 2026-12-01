@@ -37,7 +37,7 @@
             </column>
             <column name="contacto_emergencia" type="varchar(20)">
                 <constraints nullable="false" />
-            </column>
+            </column>   
             <column name="parentesco_emergencia" type="varchar(20)">
                 <constraints nullable="false" />
             </column>
@@ -45,13 +45,17 @@
                 <constraints nullable="false" />
             </column>
             <column name="user_id" type="bigint">
-                <constraints nullable="false" unique="true" uniqueConstraintName="ux_cuenta__user_id" />
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_cuenta__user_id" />
             </column>
             <column name="tipo_documento_id" type="bigint">
                 <constraints nullable="false" />
             </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
         </createTable>
+        <addUniqueConstraint
+            tableName="cuenta"
+            columnNames="tipo_documento_id, numero_documento"
+            constraintName="uk_documento"/>
     </changeSet>
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->

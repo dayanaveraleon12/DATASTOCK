@@ -15,7 +15,7 @@
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="nombre_especificacion" type="varchar(200)">
-                <constraints nullable="false" unique="true" uniqueConstraintName="ux_producto__nombre_especificacion" />
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_nombre_especificacion" />
             </column>
             <column name="estado_disponibilidad" type="varchar(255)">
                 <constraints nullable="false" />

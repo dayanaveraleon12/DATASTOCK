@@ -18,7 +18,7 @@
                 <constraints nullable="false" />
             </column>
             <column name="codigo" type="varchar(255)">
-                <constraints nullable="false" unique="true" uniqueConstraintName="ux_codigo__codigo" />
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_codigo" />
             </column>
             <column name="estado_operacion" type="varchar(255)">
                 <constraints nullable="false" />
