@@ -36,8 +36,6 @@ class UserMapperTest {
         user.setPassword(RandomStringUtils.insecure().nextAlphanumeric(60));
         user.setActivated(true);
         user.setEmail("johndoe@localhost");
-        user.setFirstName("john");
-        user.setLastName("doe");
         user.setImageUrl("image_url");
         Instant creationTimestamp = Instant.ofEpochMilli(1701702194643L);
         user.setCreatedBy(DEFAULT_LOGIN);
