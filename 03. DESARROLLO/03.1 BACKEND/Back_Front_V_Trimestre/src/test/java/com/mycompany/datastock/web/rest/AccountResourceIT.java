@@ -160,6 +160,9 @@ class AccountResourceIT {
 
     static Stream<ManagedUserVM> invalidUsers() {
         return Stream.of(
+            createInvalidUser("bob", "password","invalid", true), // <-- invalid
+            createInvalidUser("bob", "123", "bob@example.com", true), // password with only 3 digits
+            createInvalidUser("bob", null, "bob@example.com", true) // invalid null password
         );
     }
 
