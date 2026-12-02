@@ -58,8 +58,6 @@ class DomainUserDetailsServiceIT {
         userTwo.setPassword(RandomStringUtils.insecure().nextAlphanumeric(60));
         userTwo.setActivated(true);
         userTwo.setEmail(USER_TWO_EMAIL);
-        userTwo.setFirstName("userTwo");
-        userTwo.setLastName("doe");
         userTwo.setLangKey("en");
         return userTwo;
     }
