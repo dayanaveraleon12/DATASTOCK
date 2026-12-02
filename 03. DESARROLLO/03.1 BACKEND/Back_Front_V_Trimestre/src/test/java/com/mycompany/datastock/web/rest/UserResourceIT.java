@@ -89,8 +89,6 @@ class UserResourceIT {
         persistUser.setPassword(RandomStringUtils.insecure().nextAlphanumeric(60));
         persistUser.setActivated(true);
         persistUser.setEmail(RandomStringUtils.insecure().nextAlphabetic(5) + DEFAULT_EMAIL);
-        persistUser.setFirstName(DEFAULT_FIRSTNAME);
-        persistUser.setLastName(DEFAULT_LASTNAME);
         persistUser.setImageUrl(DEFAULT_IMAGEURL);
         persistUser.setLangKey(DEFAULT_LANGKEY);
         return persistUser;
