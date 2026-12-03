@@ -1,8 +1,8 @@
-id;login;password_hash;first_name;last_name;email;image_url;activated;lang_key;created_by;last_modified_by
-3;adminbodega;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;LAURA;PEREZ;adminbodega@localhost;;true;es;system;system
-4;tienda1;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;JUAN;LOPEZ;tienda1@localhost;;true;es;system;system
-5;tienda2;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;SANDRA;GARCIA;tienda2@localhost;;true;es;system;system
-6;tienda3;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;MIGUEL;TORRES;tienda3@localhost;;true;es;system;system
-7;tienda4;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;DIANA;MARTINEZ;tienda4@localhost;;true;es;system;system
-8;tienda1b;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;ANDRES;CASTRO;tienda1b@localhost;;true;es;system;system
-9;tienda2b;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;VALENTINA;ROJAS;tienda2b@localhost;;true;es;system;system
+id;login;password_hash;email;image_url;activated;lang_key;created_by;last_modified_by
+3;adminbodega;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;adminbodega@localhost;;true;es;system;system
+4;tienda1;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;tienda1@localhost;;true;es;system;system
+5;tienda2;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;tienda2@localhost;;true;es;system;system
+6;tienda3;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;tienda3@localhost;;true;es;system;system
+7;tienda4;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;tienda4@localhost;;true;es;system;system
+8;tienda1b;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;tienda1b@localhost;;true;es;system;system
+9;tienda2b;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;tienda2b@localhost;;true;es;system;system

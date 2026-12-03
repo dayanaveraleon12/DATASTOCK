@@ -120,8 +120,6 @@
             <column name="id" type="numeric"/>
             <column name="login" type="string"/>
             <column name="password_hash" type="string"/>
-            <column name="first_name" type="string"/>
-            <column name="last_name" type="string"/>
             <column name="email" type="string"/>
             <column name="image_url" type="string"/>
             <column name="activated" type="boolean"/>
