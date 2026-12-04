@@ -101,16 +101,6 @@
         </loadData>
     </changeSet>
 
-    <changeSet id="20261128000001-datastock_authority" author="equipo">
-        <loadData
-                  file="config/liquibase/data/authority_roles.csv"
-                  separator=";"
-                  tableName="datastock_authority"
-                  usePreparedStatements="true">
-            <column name="name" type="string"/>
-        </loadData>
-    </changeSet>
-
     <changeSet id="20261128000001-datastock_user" author="equipo">
         <loadData
                   file="config/liquibase/data/user_empleados.csv"
