@@ -81,7 +81,7 @@ public class EstadoProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<EstadoProductoDTO> updateEstadoProducto(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody EstadoProductoDTO estadoProductoDTO
@@ -116,7 +116,7 @@ public class EstadoProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
-    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<EstadoProductoDTO> partialUpdateEstadoProducto(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody EstadoProductoDTO estadoProductoDTO
