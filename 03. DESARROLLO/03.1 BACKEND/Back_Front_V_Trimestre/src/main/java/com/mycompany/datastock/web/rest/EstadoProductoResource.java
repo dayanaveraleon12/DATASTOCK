@@ -1,6 +1,7 @@
 package com.mycompany.datastock.web.rest;
 
 import com.mycompany.datastock.repository.EstadoProductoRepository;
+import com.mycompany.datastock.security.AuthoritiesConstants;
 import com.mycompany.datastock.service.EstadoProductoService;
 import com.mycompany.datastock.service.dto.EstadoProductoDTO;
 import com.mycompany.datastock.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class EstadoProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
     public ResponseEntity<EstadoProductoDTO> createEstadoProducto(@Valid @RequestBody EstadoProductoDTO estadoProductoDTO)
         throws URISyntaxException {
         LOG.debug("REST request to save EstadoProducto : {}", estadoProductoDTO);
@@ -78,6 +81,7 @@ public class EstadoProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
     public ResponseEntity<EstadoProductoDTO> updateEstadoProducto(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody EstadoProductoDTO estadoProductoDTO
@@ -112,6 +116,7 @@ public class EstadoProductoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
     public ResponseEntity<EstadoProductoDTO> partialUpdateEstadoProducto(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody EstadoProductoDTO estadoProductoDTO
@@ -143,6 +148,7 @@ public class EstadoProductoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Estado Productos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<List<EstadoProductoDTO>> getAllEstadoProductos(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable
     ) {
@@ -159,6 +165,7 @@ public class EstadoProductoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the estadoProductoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<EstadoProductoDTO> getEstadoProducto(@PathVariable("id") Long id) {
         LOG.debug("REST request to get EstadoProducto : {}", id);
         Optional<EstadoProductoDTO> estadoProductoDTO = estadoProductoService.findOne(id);
@@ -172,6 +179,7 @@ public class EstadoProductoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
     public ResponseEntity<Void> deleteEstadoProducto(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete EstadoProducto : {}", id);
         estadoProductoService.delete(id);

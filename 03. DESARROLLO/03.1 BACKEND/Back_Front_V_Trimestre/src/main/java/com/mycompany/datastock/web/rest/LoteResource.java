@@ -1,6 +1,7 @@
 package com.mycompany.datastock.web.rest;
 
 import com.mycompany.datastock.repository.LoteRepository;
+import com.mycompany.datastock.security.AuthoritiesConstants;
 import com.mycompany.datastock.service.LoteService;
 import com.mycompany.datastock.service.dto.LoteDTO;
 import com.mycompany.datastock.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class LoteResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<LoteDTO> createLote(@Valid @RequestBody LoteDTO loteDTO) throws URISyntaxException {
         LOG.debug("REST request to save Lote : {}", loteDTO);
         if (loteDTO.getId() != null) {
@@ -77,6 +80,7 @@ public class LoteResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<LoteDTO> updateLote(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody LoteDTO loteDTO
@@ -111,6 +115,7 @@ public class LoteResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<LoteDTO> partialUpdateLote(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody LoteDTO loteDTO
@@ -143,6 +148,7 @@ public class LoteResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Lotes in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\") or hasAuthority(\"" + AuthoritiesConstants.EMPLEADO + "\")")
     public ResponseEntity<List<LoteDTO>> getAllLotes(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -165,6 +171,7 @@ public class LoteResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the loteDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\") or hasAuthority(\"" + AuthoritiesConstants.EMPLEADO + "\")")
     public ResponseEntity<LoteDTO> getLote(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Lote : {}", id);
         Optional<LoteDTO> loteDTO = loteService.findOne(id);
@@ -178,6 +185,7 @@ public class LoteResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<Void> deleteLote(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Lote : {}", id);
         loteService.delete(id);

@@ -1,6 +1,7 @@
 package com.mycompany.datastock.web.rest;
 
 import com.mycompany.datastock.repository.CodigoRepository;
+import com.mycompany.datastock.security.AuthoritiesConstants;
 import com.mycompany.datastock.service.CodigoService;
 import com.mycompany.datastock.service.dto.CodigoDTO;
 import com.mycompany.datastock.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class CodigoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<CodigoDTO> createCodigo(@Valid @RequestBody CodigoDTO codigoDTO) throws URISyntaxException {
         LOG.debug("REST request to save Codigo : {}", codigoDTO);
         if (codigoDTO.getId() != null) {
@@ -77,6 +80,7 @@ public class CodigoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<CodigoDTO> updateCodigo(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody CodigoDTO codigoDTO
@@ -111,6 +115,7 @@ public class CodigoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<CodigoDTO> partialUpdateCodigo(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody CodigoDTO codigoDTO
@@ -142,6 +147,7 @@ public class CodigoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Codigos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\") or hasAuthority(\"" + AuthoritiesConstants.EMPLEADO + "\")")
     public ResponseEntity<List<CodigoDTO>> getAllCodigos(@org.springdoc.core.annotations.ParameterObject Pageable pageable) {
         LOG.debug("REST request to get a page of Codigos");
         Page<CodigoDTO> page = codigoService.findAll(pageable);
@@ -156,6 +162,7 @@ public class CodigoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the codigoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\") or hasAuthority(\"" + AuthoritiesConstants.EMPLEADO + "\")")
     public ResponseEntity<CodigoDTO> getCodigo(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Codigo : {}", id);
         Optional<CodigoDTO> codigoDTO = codigoService.findOne(id);
@@ -169,6 +176,7 @@ public class CodigoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
     public ResponseEntity<Void> deleteCodigo(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Codigo : {}", id);
         codigoService.delete(id);
