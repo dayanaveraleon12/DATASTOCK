@@ -1,6 +1,7 @@
 package com.mycompany.datastock.web.rest;
 
 import com.mycompany.datastock.repository.PresentacionRepository;
+import com.mycompany.datastock.security.AuthoritiesConstants;
 import com.mycompany.datastock.service.PresentacionService;
 import com.mycompany.datastock.service.dto.PresentacionDTO;
 import com.mycompany.datastock.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class PresentacionResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<PresentacionDTO> createPresentacion(@Valid @RequestBody PresentacionDTO presentacionDTO)
         throws URISyntaxException {
         LOG.debug("REST request to save Presentacion : {}", presentacionDTO);
@@ -78,6 +81,7 @@ public class PresentacionResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<PresentacionDTO> updatePresentacion(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody PresentacionDTO presentacionDTO
@@ -112,6 +116,7 @@ public class PresentacionResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<PresentacionDTO> partialUpdatePresentacion(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody PresentacionDTO presentacionDTO
@@ -143,6 +148,7 @@ public class PresentacionResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Presentacions in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\") or hasAuthority(\"" + AuthoritiesConstants.EMPLEADO + "\")")
     public ResponseEntity<List<PresentacionDTO>> getAllPresentacions(@org.springdoc.core.annotations.ParameterObject Pageable pageable) {
         LOG.debug("REST request to get a page of Presentacions");
         Page<PresentacionDTO> page = presentacionService.findAll(pageable);
@@ -157,6 +163,7 @@ public class PresentacionResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the presentacionDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\") or hasAuthority(\"" + AuthoritiesConstants.EMPLEADO + "\")")
     public ResponseEntity<PresentacionDTO> getPresentacion(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Presentacion : {}", id);
         Optional<PresentacionDTO> presentacionDTO = presentacionService.findOne(id);
@@ -170,6 +177,7 @@ public class PresentacionResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<Void> deletePresentacion(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Presentacion : {}", id);
         presentacionService.delete(id);
