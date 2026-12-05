@@ -1,6 +1,7 @@
 package com.mycompany.datastock.web.rest;
 
 import com.mycompany.datastock.repository.CuentaSitioRepository;
+import com.mycompany.datastock.security.AuthoritiesConstants;
 import com.mycompany.datastock.service.CuentaSitioService;
 import com.mycompany.datastock.service.dto.CuentaSitioDTO;
 import com.mycompany.datastock.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class CuentaSitioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
     public ResponseEntity<CuentaSitioDTO> createCuentaSitio(@Valid @RequestBody CuentaSitioDTO cuentaSitioDTO) throws URISyntaxException {
         LOG.debug("REST request to save CuentaSitio : {}", cuentaSitioDTO);
         if (cuentaSitioDTO.getId() != null) {
@@ -77,6 +80,7 @@ public class CuentaSitioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
     public ResponseEntity<CuentaSitioDTO> updateCuentaSitio(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody CuentaSitioDTO cuentaSitioDTO
@@ -111,6 +115,7 @@ public class CuentaSitioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
     public ResponseEntity<CuentaSitioDTO> partialUpdateCuentaSitio(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody CuentaSitioDTO cuentaSitioDTO
@@ -143,6 +148,7 @@ public class CuentaSitioResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Cuenta Sitios in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
     public ResponseEntity<List<CuentaSitioDTO>> getAllCuentaSitios(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -165,6 +171,7 @@ public class CuentaSitioResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the cuentaSitioDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
     public ResponseEntity<CuentaSitioDTO> getCuentaSitio(@PathVariable("id") Long id) {
         LOG.debug("REST request to get CuentaSitio : {}", id);
         Optional<CuentaSitioDTO> cuentaSitioDTO = cuentaSitioService.findOne(id);
@@ -178,6 +185,7 @@ public class CuentaSitioResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\")")
     public ResponseEntity<Void> deleteCuentaSitio(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete CuentaSitio : {}", id);
         cuentaSitioService.delete(id);

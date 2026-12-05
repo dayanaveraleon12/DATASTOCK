@@ -1,6 +1,7 @@
 package com.mycompany.datastock.web.rest;
 
 import com.mycompany.datastock.repository.SitioRepository;
+import com.mycompany.datastock.security.AuthoritiesConstants;
 import com.mycompany.datastock.service.SitioService;
 import com.mycompany.datastock.service.dto.SitioDTO;
 import com.mycompany.datastock.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +57,7 @@ public class SitioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<SitioDTO> createSitio(@Valid @RequestBody SitioDTO sitioDTO) throws URISyntaxException {
         LOG.debug("REST request to save Sitio : {}", sitioDTO);
         if (sitioDTO.getId() != null) {
@@ -77,6 +80,7 @@ public class SitioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<SitioDTO> updateSitio(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody SitioDTO sitioDTO
@@ -111,6 +115,7 @@ public class SitioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<SitioDTO> partialUpdateSitio(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody SitioDTO sitioDTO
@@ -142,6 +147,7 @@ public class SitioResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Sitios in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\") or hasAuthority(\"" + AuthoritiesConstants.EMPLEADO + "\")")
     public ResponseEntity<List<SitioDTO>> getAllSitios(@org.springdoc.core.annotations.ParameterObject Pageable pageable) {
         LOG.debug("REST request to get a page of Sitios");
         Page<SitioDTO> page = sitioService.findAll(pageable);
@@ -156,6 +162,7 @@ public class SitioResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the sitioDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\") or hasAuthority(\"" + AuthoritiesConstants.EMPLEADO + "\")")
     public ResponseEntity<SitioDTO> getSitio(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Sitio : {}", id);
         Optional<SitioDTO> sitioDTO = sitioService.findOne(id);
@@ -169,6 +176,7 @@ public class SitioResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<Void> deleteSitio(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Sitio : {}", id);
         sitioService.delete(id);

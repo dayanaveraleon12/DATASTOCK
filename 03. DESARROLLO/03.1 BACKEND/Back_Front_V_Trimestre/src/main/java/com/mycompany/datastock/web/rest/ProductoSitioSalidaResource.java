@@ -1,6 +1,7 @@
 package com.mycompany.datastock.web.rest;
 
 import com.mycompany.datastock.repository.ProductoSitioSalidaRepository;
+import com.mycompany.datastock.security.AuthoritiesConstants;
 import com.mycompany.datastock.service.ProductoSitioSalidaService;
 import com.mycompany.datastock.service.dto.ProductoSitioSalidaDTO;
 import com.mycompany.datastock.web.rest.errors.BadRequestAlertException;
@@ -18,6 +19,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -58,6 +60,7 @@ public class ProductoSitioSalidaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<ProductoSitioSalidaDTO> createProductoSitioSalida(
         @Valid @RequestBody ProductoSitioSalidaDTO productoSitioSalidaDTO
     ) throws URISyntaxException {
@@ -82,6 +85,7 @@ public class ProductoSitioSalidaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<ProductoSitioSalidaDTO> updateProductoSitioSalida(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody ProductoSitioSalidaDTO productoSitioSalidaDTO
@@ -116,6 +120,7 @@ public class ProductoSitioSalidaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\") or hasAuthority(\"" + AuthoritiesConstants.EMPLEADO + "\")")
     public ResponseEntity<ProductoSitioSalidaDTO> partialUpdateProductoSitioSalida(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody ProductoSitioSalidaDTO productoSitioSalidaDTO
@@ -147,6 +152,7 @@ public class ProductoSitioSalidaResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Producto Sitio Salidas in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<List<ProductoSitioSalidaDTO>> getAllProductoSitioSalidas(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable
     ) {
@@ -163,6 +169,7 @@ public class ProductoSitioSalidaResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the productoSitioSalidaDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<ProductoSitioSalidaDTO> getProductoSitioSalida(@PathVariable("id") Long id) {
         LOG.debug("REST request to get ProductoSitioSalida : {}", id);
         Optional<ProductoSitioSalidaDTO> productoSitioSalidaDTO = productoSitioSalidaService.findOne(id);
@@ -176,6 +183,7 @@ public class ProductoSitioSalidaResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.EMPRESARIO + "\") or hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
     public ResponseEntity<Void> deleteProductoSitioSalida(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete ProductoSitioSalida : {}", id);
         productoSitioSalidaService.delete(id);
