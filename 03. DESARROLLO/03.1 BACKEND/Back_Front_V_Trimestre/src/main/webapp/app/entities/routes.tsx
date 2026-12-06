@@ -22,6 +22,8 @@ import Sitio from './sitio';
 import TipoDocumento from './tipo-documento';
 import Traslado from './traslado';
 import TrasladoProductoSitio from './traslado-producto-sitio';
+import PrivateRoute from 'app/shared/auth/private-route';
+import { Authority } from 'app/shared/jhipster/constants';
 /* jhipster-needle-add-route-import - JHipster will add routes here */
 
 export default () => {
@@ -29,24 +31,114 @@ export default () => {
     <div>
       <ErrorBoundaryRoutes>
         {/* prettier-ignore */}
-        <Route path="/tipo-documento/*" element={<TipoDocumento />} />
-        <Route path="/cuenta/*" element={<Cuenta />} />
-        <Route path="/categoria/*" element={<Categoria />} />
-        <Route path="/marca/*" element={<Marca />} />
-        <Route path="/presentacion/*" element={<Presentacion />} />
-        <Route path="/estado-producto/*" element={<EstadoProducto />} />
-        <Route path="/producto/*" element={<Producto />} />
-        <Route path="/lote/*" element={<Lote />} />
-        <Route path="/producto-sitio/*" element={<ProductoSitio />} />
-        <Route path="/producto-sitio-salida/*" element={<ProductoSitioSalida />} />
-        <Route path="/sitio/*" element={<Sitio />} />
-        <Route path="/cuenta-sitio/*" element={<CuentaSitio />} />
-        <Route path="/codigo/*" element={<Codigo />} />
-        <Route path="/remision/*" element={<Remision />} />
-        <Route path="/traslado/*" element={<Traslado />} />
-        <Route path="/traslado-producto-sitio/*" element={<TrasladoProductoSitio />} />
-        <Route path="/motivo-salida/*" element={<MotivoSalida />} />
-        <Route path="/salida/*" element={<Salida />} />
+        <Route path="/tipo-documento/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO]}>
+              <TipoDocumento />
+            </PrivateRoute>
+          }
+        />
+        <Route path="/cuenta/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO]}>
+              <Cuenta/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/categoria/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <Categoria/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/marca/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <Marca/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/presentacion/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <Presentacion/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/estado-producto/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <EstadoProducto/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/producto/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <Producto/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/lote/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <Lote/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/producto-sitio/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA, Authority.EMPLEADO]}>
+              <ProductoSitio/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/producto-sitio-salida/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <ProductoSitioSalida/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/sitio/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <Sitio/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/cuenta-sitio/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <CuentaSitio/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/codigo/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <Codigo/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/remision/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA, Authority.EMPLEADO]}>
+              <Remision/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/traslado/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA, Authority.EMPLEADO]}>
+              <Traslado/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/traslado-producto-sitio/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <TrasladoProductoSitio/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/motivo-salida/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <MotivoSalida/>
+            </PrivateRoute>
+          }
+        />
+        <Route path="/salida/*" element={
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+              <Salida/>
+            </PrivateRoute>
+          }
+        />
         {/* jhipster-needle-add-route-path - JHipster will add routes here */}
         <Route path="*" element={<PageNotFound />} />
       </ErrorBoundaryRoutes>
