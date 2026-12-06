@@ -6,9 +6,6 @@ const EmpleadoMenu = () => {
   return (
     <>
       {/* prettier-ignore */}
-      <MenuItem icon="asterisk" to="/tipo-documento">
-        Tipo Documento
-      </MenuItem>
       <MenuItem icon="asterisk" to="/cuenta">
         Cuenta
       </MenuItem>
