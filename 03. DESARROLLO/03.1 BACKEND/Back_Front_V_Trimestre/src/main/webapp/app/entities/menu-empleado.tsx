@@ -27,9 +27,6 @@ const EmpleadoMenu = () => {
       <MenuItem icon="asterisk" to="/producto-sitio">
         Producto Sitio
       </MenuItem>
-      <MenuItem icon="asterisk" to="/producto-sitio-salida">
-        Producto Sitio Salida
-      </MenuItem>
       <MenuItem icon="asterisk" to="/sitio">
         Sitio
       </MenuItem>
