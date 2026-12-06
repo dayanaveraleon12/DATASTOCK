@@ -9,7 +9,7 @@ import { useAppSelector } from 'app/config/store';
 import { AccountMenu, AdminMenu, EntitiesMenu } from '../menus';
 
 import { Brand, Home } from './header-components';
-import EmpleadoMenu from 'app/entities/menu-empleado';
+import { EmpleadoMenu } from '../menus/empleado';
 
 export interface IHeaderProps {
   isAuthenticated: boolean;
@@ -51,7 +51,6 @@ const Header = (props: IHeaderProps) => {
         <Navbar.Collapse id="header-tabs">
           <Nav className="ms-auto">
             <Home />
-            {props.isAuthenticated && <EntitiesMenu />}
             {props.isAuthenticated && props.isAdmin && <AdminMenu showOpenAPI={props.isOpenAPIEnabled} />}
             {props.isAuthenticated && props.isEmpleado && <EmpleadoMenu/>}
             <AccountMenu isAuthenticated={props.isAuthenticated} />

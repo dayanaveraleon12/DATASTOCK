@@ -93,7 +93,7 @@ export const Presentacion = () => {
   return (
     <div>
       <h2 id="presentacion-heading" data-cy="PresentacionHeading">
-        Presentacions
+        Presentaciones
         <div className="d-flex justify-content-end">
           <Button className="me-2" variant="info" onClick={handleSyncList} disabled={loading}>
             <FontAwesomeIcon icon="sync" spin={loading} /> Refrescar lista

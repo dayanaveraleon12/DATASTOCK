@@ -4,7 +4,7 @@ import EmpleadoMenuItems from 'app/entities/menu-empleado';
 
 import { NavDropdown } from './menu-components';
 
-export const EntitiesMenu = () => (
+export const EmpleadoMenu = () => (
   <NavDropdown icon="th-list" name="Empleado" id="empleado-menu" data-cy="entity" style={{ maxHeight: '80vh', overflow: 'auto' }}>
     <EmpleadoMenuItems/>
   </NavDropdown>

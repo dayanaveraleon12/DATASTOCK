@@ -44,19 +44,19 @@ export default () => {
           }
         />
         <Route path="/categoria/*" element={
-            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA, Authority.EMPLEADO]}>
               <Categoria/>
             </PrivateRoute>
           }
         />
         <Route path="/marca/*" element={
-            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA, Authority.EMPLEADO]}>
               <Marca/>
             </PrivateRoute>
           }
         />
         <Route path="/presentacion/*" element={
-            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA, Authority.EMPLEADO]}>
               <Presentacion/>
             </PrivateRoute>
           }
@@ -68,13 +68,13 @@ export default () => {
           }
         />
         <Route path="/producto/*" element={
-            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA, Authority.EMPLEADO]}>
               <Producto/>
             </PrivateRoute>
           }
         />
         <Route path="/lote/*" element={
-            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA]}>
+            <PrivateRoute hasAnyAuthorities={[Authority.EMPRESARIO, Authority.BODEGA, Authority.EMPLEADO]}>
               <Lote/>
             </PrivateRoute>
           }

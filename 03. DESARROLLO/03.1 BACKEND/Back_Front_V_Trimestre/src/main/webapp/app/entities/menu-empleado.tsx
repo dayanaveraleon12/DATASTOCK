@@ -15,9 +15,6 @@ const EmpleadoMenu = () => {
       <MenuItem icon="asterisk" to="/presentacion">
         Presentacion
       </MenuItem>
-      <MenuItem icon="asterisk" to="/estado-producto">
-        Estado Producto
-      </MenuItem>
       <MenuItem icon="asterisk" to="/producto">
         Producto
       </MenuItem>
@@ -32,9 +29,6 @@ const EmpleadoMenu = () => {
       </MenuItem>
       <MenuItem icon="asterisk" to="/traslado">
         Traslado
-      </MenuItem>
-      <MenuItem icon="asterisk" to="/motivo-salida">
-        Motivo Salida
       </MenuItem>
       {/* jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here */}
     </>
