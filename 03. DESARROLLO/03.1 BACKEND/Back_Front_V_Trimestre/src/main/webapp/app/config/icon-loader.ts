@@ -33,6 +33,14 @@ import {
   faUsers,
   faUsersCog,
   faWrench,
+  faUserTie,
+  faTableCellsLarge,
+  faSpellCheck,
+  faBoxesPacking,
+  faDolly,
+  faStreetView,
+  faTruck,
+  faPeopleCarryBox
 } from '@fortawesome/free-solid-svg-icons';
 
 export const loadIcons = () => {
@@ -70,5 +78,13 @@ export const loadIcons = () => {
     faUsers,
     faUsersCog,
     faWrench,
+    faUserTie,
+    faTableCellsLarge,
+    faSpellCheck,
+    faBoxesPacking,
+    faDolly,
+    faStreetView,
+    faTruck,
+    faPeopleCarryBox
   );
 };
