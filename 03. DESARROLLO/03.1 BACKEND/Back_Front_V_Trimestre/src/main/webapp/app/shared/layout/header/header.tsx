@@ -10,11 +10,13 @@ import { AccountMenu, AdminMenu, EntitiesMenu } from '../menus';
 
 import { Brand, Home } from './header-components';
 import { EmpleadoMenu } from '../menus/empleado';
+import { EmpresarioMenu } from '../menus/empresario';
 
 export interface IHeaderProps {
   isAuthenticated: boolean;
   isAdmin: boolean;
   isEmpleado: boolean;
+  isEmpresario: boolean;
   ribbonEnv: string;
   isInProduction: boolean;
   isOpenAPIEnabled: boolean;
@@ -53,6 +55,7 @@ const Header = (props: IHeaderProps) => {
             <Home />
             {props.isAuthenticated && props.isAdmin && <AdminMenu showOpenAPI={props.isOpenAPIEnabled} />}
             {props.isAuthenticated && props.isEmpleado && <EmpleadoMenu/>}
+            {props.isAuthenticated && props.isEmpresario && <EmpresarioMenu/>}
             <AccountMenu isAuthenticated={props.isAuthenticated} />
           </Nav>
         </Navbar.Collapse>

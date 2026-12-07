@@ -40,7 +40,18 @@ import {
   faDolly,
   faStreetView,
   faTruck,
-  faPeopleCarryBox
+  faPeopleCarryBox,
+  faBriefcase,
+  faIdCard,
+  faCircleUser,
+  faClipboardCheck,
+  faStore,
+  faUserGear,
+  faBarcode,
+  faRightLeft,
+  faArrowRightFromBracket,
+  faBoxOpen,
+  faCircleQuestion
 } from '@fortawesome/free-solid-svg-icons';
 
 export const loadIcons = () => {
@@ -85,6 +96,17 @@ export const loadIcons = () => {
     faDolly,
     faStreetView,
     faTruck,
-    faPeopleCarryBox
+    faPeopleCarryBox,
+    faBriefcase,
+    faIdCard,
+    faCircleUser,
+    faClipboardCheck,
+    faStore,
+    faUserGear,
+    faBarcode,
+    faRightLeft,
+    faArrowRightFromBracket,
+    faBoxOpen,
+    faCircleQuestion
   );
 };
