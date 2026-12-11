@@ -1,9 +1,0 @@
-id;fecha_carga;nombre_excel;archivo_excel;cantidad_a_sacar;respaldo_imagen;observaciones;cuenta_sitio_id;motivo_salida_id
-1;2026-11-10;salida_tienda1_nov.xlsx;archivos/salida_tienda1_nov.xlsx;12;respaldo/salida_1.jpg;Venta del dia;2;1
-2;2026-11-12;salida_tienda2_nov.xlsx;archivos/salida_tienda2_nov.xlsx;8;respaldo/salida_2.jpg;Bolsas rotas;3;2
-3;2026-11-15;salida_bodega_vencidos.xlsx;archivos/salida_bodega_vencidos.xlsx;20;respaldo/salida_3.jpg;Se retira lote vencido de lenteja;1;3
-4;2026-11-17;salida_tienda3_nov.xlsx;archivos/salida_tienda3_nov.xlsx;14;respaldo/salida_4.jpg;Venta del dia;4;1
-5;2026-11-19;salida_tienda4_nov.xlsx;archivos/salida_tienda4_nov.xlsx;3;respaldo/salida_5.jpg;Consumo interno del personal;5;6
-6;2026-11-21;salida_bodega_devol.xlsx;archivos/salida_bodega_devol.xlsx;10;respaldo/salida_6.jpg;Devolucion al proveedor;8;5
-7;2026-11-23;salida_tienda1_muestra.xlsx;archivos/salida_tienda1_muestra.xlsx;2;respaldo/salida_7.jpg;Muestra para cliente;6;4
-8;2026-11-25;salida_tienda2_venta.xlsx;archivos/salida_tienda2_venta.xlsx;18;respaldo/salida_8.jpg;Venta del dia;3;1

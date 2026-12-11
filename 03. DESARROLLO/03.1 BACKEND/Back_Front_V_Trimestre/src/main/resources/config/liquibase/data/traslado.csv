@@ -1,9 +1,0 @@
-id;cantidad_trasladado;descripcion;cuenta_sitio_id;sitio_destino_id;codigo_id
-1;10;Arroz para tienda 2;2;3;5
-2;5;Leche para tienda 2;2;3;5
-3;20;Gaseosa para tienda 1;3;2;6
-4;8;Gaseosa adicional para tienda 1;3;2;6
-5;8;Soka para tienda 2;5;3;7
-6;5;Soka para tienda 3;5;4;7
-7;15;Coca-Cola para tienda 4;4;5;8
-8;6;Leche para tienda 1;4;2;8

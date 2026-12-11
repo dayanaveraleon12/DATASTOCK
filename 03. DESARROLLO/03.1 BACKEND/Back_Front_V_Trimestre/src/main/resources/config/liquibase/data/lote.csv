@@ -1,9 +1,0 @@
-id;fecha_ingreso;fecha_vencimiento;codigo_lote;factura_proveedor;cantidad_ingresada;descripcion;producto_id
-1;2026-11-02;2027-09-30;LOTE-ARR-001;FAC-1001;200;Arroz Diana bultos de 5 kilos;1
-2;2026-11-03;2027-05-15;LOTE-SOK-001;FAC-1002;480;Agua Soka x 500 ml;2
-3;2026-11-05;2026-12-18;LOTE-GAS-001;FAC-1003;600;Gaseosa Postobon proxima a vencer;3
-4;2026-11-20;2026-12-10;LOTE-LEC-001;FAC-1004;300;Leche Colanta proxima a vencer;4
-5;2026-10-28;2027-10-28;LOTE-ACE-001;FAC-1005;150;Aceite Gourmet x 1 litro;5
-6;2026-11-10;2028-01-31;LOTE-AZU-001;FAC-1006;250;Azucar Florhuila x 1 kilo;6
-7;2026-05-12;2026-11-15;LOTE-LEN-001;FAC-0907;180;Lenteja Roa lote vencido;7
-8;2026-11-15;2027-02-28;LOTE-COC-001;FAC-1008;400;Coca-Cola x 1.5 litros;8
