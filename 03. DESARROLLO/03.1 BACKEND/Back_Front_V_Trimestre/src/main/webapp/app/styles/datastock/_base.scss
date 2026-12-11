@@ -1,0 +1,98 @@
+// ============================================================================
+// Base: fondo, texto, enlaces y puente hacia las variables de Bootstrap
+// ============================================================================
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Puente: Bootstrap lee estas variables, así todo componente suyo toma nuestros colores
+:root,
+[data-bs-theme='dark'],
+[data-bs-theme='light'] {
+  --bs-body-bg: var(--ds-bg);
+  --bs-body-color: var(--ds-text);
+  --bs-body-font-family: var(--ds-font);
+  --bs-border-color: var(--ds-border);
+  --bs-secondary-color: var(--ds-muted);
+  --bs-emphasis-color: var(--ds-text-strong);
+  --bs-link-color: var(--ds-green-text);
+  --bs-link-hover-color: var(--ds-green-text);
+  --bs-primary: var(--ds-green);
+  --bs-primary-rgb: 22, 163, 74;
+  --bs-success: var(--ds-green);
+  --bs-success-rgb: 22, 163, 74;
+  --bs-info: var(--ds-blue);
+  --bs-info-rgb: 59, 130, 246;
+  --bs-warning: var(--ds-orange);
+  --bs-warning-rgb: 245, 158, 11;
+  --bs-danger: var(--ds-red);
+  --bs-danger-rgb: 239, 68, 68;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--ds-text-strong);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--ds-green-text);
+  font-weight: 500;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+hr {
+  border-color: var(--ds-border);
+  opacity: 1;
+}
+
+code {
+  color: var(--ds-green-text);
+}
+
+// Foco visible para teclado
+:focus-visible {
+  outline: 2px solid var(--ds-green-text);
+  outline-offset: 2px;
+}
+
+// Barra de scroll discreta
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-surface-2) transparent;
+}
+
+// Texto monoespaciado para números y códigos
+.ds-mono {
+  font-family: var(--ds-font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

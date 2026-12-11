@@ -1,0 +1,54 @@
+{
+  "annotations": {
+    "changelogDate": "20231204151614"
+  },
+  "applications": ["datastock"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "fechaRemision",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "codigo",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength", "unique"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "estadoOperacion",
+      "fieldType": "EstadoOperacion",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PENDIENTE (Pendiente),ACEPTADA (Aceptada),RECHAZADA (Rechazada)"
+    }
+  ],
+  "name": "Codigo",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "cuentaSitio",
+      "otherEntityRelationshipName": "codigos",
+      "relationshipName": "cuentaSitio",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "remision",
+      "otherEntityRelationshipName": "codigo",
+      "relationshipName": "remisiones",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "traslado",
+      "otherEntityRelationshipName": "codigo",
+      "relationshipName": "traslados",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

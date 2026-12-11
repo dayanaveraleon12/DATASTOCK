@@ -1,0 +1,317 @@
+// ============================================================================
+// Estructura de la app: menú lateral + barra superior + contenido
+// ============================================================================
+
+.app-container {
+  min-height: 100vh;
+  padding-top: 0 !important; // el menú ya no es una barra fija arriba
+}
+
+// ---------- Menú lateral ----------
+.ds-sidebar {
+  background: var(--ds-surface);
+  border-right: 1px solid var(--ds-border);
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  left: 0;
+  position: fixed;
+  top: 0;
+  transition: transform 0.2s ease;
+  width: var(--ds-sidebar-w);
+  z-index: 1040;
+
+  &__brand {
+    align-items: center;
+    border-bottom: 1px solid var(--ds-border);
+    display: flex;
+    gap: 0.75rem;
+    padding: 1.1rem 1.25rem;
+    text-decoration: none !important;
+  }
+
+  &__logo {
+    align-items: center;
+    background: var(--ds-green);
+    border-radius: var(--ds-radius-sm);
+    color: #fff;
+    display: inline-flex;
+    flex: none;
+    height: 2.4rem;
+    justify-content: center;
+    width: 2.4rem;
+  }
+
+  &__name {
+    color: var(--ds-text-strong);
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  &__meta {
+    color: var(--ds-muted);
+    display: block;
+    font-family: var(--ds-font-mono);
+    font-size: 0.72rem;
+  }
+
+  &__scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem 1rem 1rem;
+  }
+
+  &__section {
+    color: var(--ds-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin: 1.4rem 0.5rem 0.5rem;
+    text-transform: uppercase;
+  }
+
+  &__link {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: var(--ds-radius-sm);
+    color: var(--ds-text);
+    cursor: pointer;
+    display: flex;
+    font-size: 0.95rem;
+    font-weight: 500;
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    text-align: left;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease;
+    width: 100%;
+
+    svg {
+      flex: none;
+      opacity: 0.85;
+    }
+
+    &:hover {
+      background: var(--ds-surface-hover);
+      color: var(--ds-text-strong);
+    }
+
+    &.active {
+      background: var(--ds-green-soft);
+      color: var(--ds-green-text);
+      font-weight: 600;
+      svg {
+        opacity: 1;
+      }
+    }
+
+    &--sub {
+      font-size: 0.88rem;
+      padding: 0.5rem 0.75rem 0.5rem 2.5rem;
+    }
+
+    &__chevron {
+      margin-left: auto;
+      transition: transform 0.15s ease;
+    }
+
+    &[aria-expanded='true'] &__chevron {
+      transform: rotate(90deg);
+    }
+  }
+
+  &__footer {
+    align-items: center;
+    border-top: 1px solid var(--ds-border);
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+  }
+
+  &__user {
+    flex: 1;
+    min-width: 0;
+    strong,
+    span {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    strong {
+      color: var(--ds-text-strong);
+      font-size: 0.9rem;
+    }
+    span {
+      color: var(--ds-muted);
+      font-size: 0.78rem;
+    }
+  }
+}
+
+// ---------- Avatar con iniciales ----------
+.ds-avatar {
+  align-items: center;
+  background: var(--ds-green);
+  border-radius: 999px;
+  color: #fff;
+  display: inline-flex;
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  height: 2.25rem;
+  justify-content: center;
+  width: 2.25rem;
+
+  &--sm {
+    border-radius: var(--ds-radius-sm);
+    font-family: var(--ds-font-mono);
+    font-size: 0.78rem;
+    height: 2.6rem;
+    width: 2.6rem;
+  }
+  &--blue {
+    background: #0ea5e9;
+  }
+  &--green2 {
+    background: #22c55e;
+    color: #052e16;
+  }
+}
+
+.ds-icon-btn {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-muted);
+  display: inline-flex;
+  height: 2.2rem;
+  justify-content: center;
+  width: 2.2rem;
+  &:hover {
+    background: var(--ds-surface-hover);
+    color: var(--ds-text-strong);
+  }
+}
+
+// ---------- Zona principal ----------
+.ds-main {
+  margin-left: var(--ds-sidebar-w);
+  min-height: 100vh;
+}
+
+.ds-topbar {
+  align-items: center;
+  background: var(--ds-surface);
+  border-bottom: 1px solid var(--ds-border);
+  display: flex;
+  gap: 0.75rem;
+  height: var(--ds-topbar-h);
+  justify-content: flex-end;
+  padding: 0 1.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+
+  &__user {
+    align-items: center;
+    display: flex;
+    gap: 0.65rem;
+    font-weight: 600;
+    color: var(--ds-text-strong);
+  }
+
+  &__menu-btn {
+    display: none;
+    margin-right: auto;
+  }
+}
+
+.ds-content {
+  margin: 0 auto;
+  max-width: 90rem;
+  padding: 2rem 1.75rem 3rem;
+
+  // Quita el borde de tarjeta que JHipster ponía alrededor de cada página
+  > .jh-card {
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+  .view-container,
+  .view-routes {
+    height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+}
+
+// ---------- Páginas públicas (sin menú): login, registro, recuperar clave ----------
+.ds-public {
+  background: var(--ds-bg);
+  min-height: 100vh;
+}
+
+// ---------- Responsive: el menú se esconde en pantallas chicas ----------
+.ds-backdrop {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .ds-sidebar {
+    transform: translateX(-100%);
+    &.is-open {
+      box-shadow: var(--ds-shadow);
+      transform: translateX(0);
+    }
+  }
+  .ds-backdrop.is-open {
+    background: rgba(2, 6, 23, 0.6);
+    display: block;
+    inset: 0;
+    position: fixed;
+    z-index: 1035;
+  }
+  .ds-main {
+    margin-left: 0;
+  }
+  .ds-topbar {
+    padding: 0 1rem;
+    &__menu-btn {
+      display: inline-flex;
+    }
+  }
+  .ds-content {
+    padding: 1.25rem 1rem 2.5rem;
+  }
+}
+
+// ---------- Cabecera de página (título + acciones) ----------
+.ds-page-head {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+
+  h1,
+  h2 {
+    font-size: 1.75rem;
+    margin: 0;
+  }
+  p {
+    color: var(--ds-muted);
+    margin: 0.25rem 0 0;
+  }
+  &__actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+}

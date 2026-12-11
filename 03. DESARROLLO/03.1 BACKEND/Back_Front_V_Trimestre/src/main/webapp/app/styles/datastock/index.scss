@@ -1,0 +1,24 @@
+// ============================================================================
+// DataStock · Diseño visual
+// ----------------------------------------------------------------------------
+// TODO el CSS del diseño está en esta carpeta (app/styles/datastock).
+// Se carga con una sola línea desde app/app.scss.
+//
+//   _tokens.scss      colores, fuentes y medidas (tema oscuro y claro)
+//   _base.scss        fondo, texto, enlaces
+//   _components.scss  botones, tablas, formularios, alertas, modales...
+//   _layout.scss      menú lateral, barra superior, contenido
+//   _login.scss       pantalla de inicio de sesión
+//   _dashboard.scss   tarjetas de resumen y gráfica
+//   _inventario.scss  pestañas, filtros y tabla de inventario
+//   _entities.scss    listas y formularios generados (remisiones, usuarios...)
+// ============================================================================
+
+@import 'tokens';
+@import 'base';
+@import 'components';
+@import 'layout';
+@import 'login';
+@import 'dashboard';
+@import 'inventario';
+@import 'entities';

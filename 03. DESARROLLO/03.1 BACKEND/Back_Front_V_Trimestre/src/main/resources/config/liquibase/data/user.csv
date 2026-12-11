@@ -1,0 +1,6 @@
+id;login;password_hash;email;image_url;activated;lang_key;created_by;last_modified_by
+1;admin;$2a$10$gSAhZrxMllrbgj/kkK9UceBPpChGWJA7SYIb1Mqo.n5aNLq1/oRrC;admin@localhost;;true;es;system;system
+2;user;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;user@localhost;;true;es;system;system
+3;empleado_dani;$2a$10$PVh96PQXogUuzJjGsfP2VuOeVQAwze6HowZ4lT4VuXrk6hA3Bg5ta;datastock2026@gmail.com;;true;es;admin;admin
+4;empresario;$2a$10$HrWFDOGkRQFhyPTm9dBzcu0Nw7mRAc6N2DuXBQV0sK2de1LzWt12K;datastock2026+1@gmail.com;;true;es;admin;admin
+5;admin_bodega;$2a$10$LcP8FIWRT5KVM1EOBN56t.VMBNJAjbFZwaHvEjBvfE38JAzKNpr8e;datastock2026+2@gmail.com;;true;es;admin;admin

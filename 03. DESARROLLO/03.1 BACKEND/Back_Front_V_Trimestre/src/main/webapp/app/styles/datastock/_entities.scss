@@ -1,0 +1,130 @@
+// ============================================================================
+// Páginas de listas/formularios generadas por JHipster (Categoría, Marca,
+// Remisión, Lote, Usuarios...). Se les da el mismo look sin tocar su lógica.
+// ============================================================================
+
+.ds-content {
+  // Título de la página + botones a la derecha (ej: "Remisions" + "Crear nuevo")
+  h2[id$='-heading'],
+  h2#user-management-page-heading {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 1.75rem;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+
+    > .d-flex {
+      gap: 0.5rem;
+    }
+  }
+
+  // Páginas de detalle y de edición
+  h2,
+  h1 {
+    margin-bottom: 1.25rem;
+  }
+
+  dl {
+    background: var(--ds-surface);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    padding: 1.25rem 1.5rem;
+    dt {
+      color: var(--ds-muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    dd {
+      color: var(--ds-text-strong);
+      margin-bottom: 1rem;
+    }
+  }
+
+  // Botones de la columna de acciones: compactos
+  .flex-btn-group-container {
+    gap: 0.35rem;
+    .btn {
+      border-radius: var(--ds-radius-sm) !important;
+    }
+  }
+
+  // Texto "1 - 20 de 40"
+  .justify-content-center.d-flex {
+    color: var(--ds-muted);
+    margin-top: 1rem;
+  }
+
+  // Aviso de "Ningún ... encontrado"
+  .alert.alert-warning {
+    margin: 0;
+  }
+}
+
+// Tarjetas de resumen de la pantalla de usuarios
+.ds-user-stats {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 1.75rem;
+
+  &__item {
+    align-items: center;
+    background: var(--ds-surface);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    display: flex;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+
+    strong {
+      color: var(--ds-text-strong);
+      display: block;
+      font-family: var(--ds-font-mono);
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+    span {
+      color: var(--ds-muted);
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+    }
+  }
+  &__icon {
+    align-items: center;
+    background: var(--ds-surface-2);
+    border-radius: var(--ds-radius-sm);
+    color: var(--ds-green-text);
+    display: inline-flex;
+    flex: none;
+    height: 3rem;
+    justify-content: center;
+    width: 3rem;
+  }
+}
+
+.ds-user-cell {
+  align-items: center;
+  display: flex;
+  gap: 0.9rem;
+
+  strong {
+    color: var(--ds-text-strong);
+    display: block;
+  }
+  small {
+    color: var(--ds-muted);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ds-user-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

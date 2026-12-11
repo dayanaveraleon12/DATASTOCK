@@ -1,0 +1,9 @@
+id;login;password_hash;email;image_url;activated;lang_key;created_by;last_modified_by
+101;dueno;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;datastock2026+dueno@gmail.com;;true;es;system;system
+102;bodega1;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;datastock2026+bodega1@gmail.com;;true;es;system;system
+103;tienda1;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;datastock2026+tienda1@gmail.com;;true;es;system;system
+104;tienda2;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;datastock2026+tienda2@gmail.com;;true;es;system;system
+105;tienda3;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;datastock2026+tienda3@gmail.com;;true;es;system;system
+106;tienda4;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;datastock2026+tienda4@gmail.com;;true;es;system;system
+107;tienda1b;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;datastock2026+tienda1b@gmail.com;;true;es;system;system
+108;tienda2b;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;datastock2026+tienda2b@gmail.com;;true;es;system;system

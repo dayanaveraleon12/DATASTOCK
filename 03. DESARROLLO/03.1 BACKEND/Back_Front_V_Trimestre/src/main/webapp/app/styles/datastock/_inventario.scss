@@ -1,0 +1,153 @@
+// ============================================================================
+// Inventario: pestañas por sitio, búsqueda, filtros y tabla de productos
+// ============================================================================
+
+.ds-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+
+  button,
+  a {
+    align-items: center;
+    background: var(--ds-bg);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-sm);
+    color: var(--ds-text-strong);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 0.9rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: var(--ds-surface);
+    }
+    &.is-active {
+      background: var(--ds-green);
+      border-color: var(--ds-green);
+      color: #fff;
+    }
+    &.is-dashed {
+      border-style: dashed;
+      color: var(--ds-green-text);
+      font-weight: 500;
+    }
+  }
+}
+
+.ds-search {
+  align-items: center;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-muted);
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding: 0.65rem 1rem;
+
+  &:focus-within {
+    border-color: var(--ds-green);
+  }
+  input {
+    background: transparent;
+    border: 0;
+    color: var(--ds-text);
+    flex: 1;
+    font-size: 0.95rem;
+    outline: 0;
+    &::placeholder {
+      color: var(--ds-muted);
+    }
+  }
+}
+
+.ds-filters {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  margin-bottom: 1.25rem;
+  padding: 1.25rem;
+
+  h3 {
+    color: var(--ds-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    margin: 0 0 1rem;
+    text-transform: uppercase;
+  }
+  &__grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .form-select {
+    background-color: var(--ds-bg);
+  }
+}
+
+.ds-product {
+  align-items: center;
+  display: flex;
+  gap: 0.9rem;
+  font-weight: 700;
+  color: var(--ds-text-strong);
+
+  &__icon {
+    align-items: center;
+    background: var(--ds-green-soft);
+    border-radius: var(--ds-radius-sm);
+    color: var(--ds-green-text);
+    display: inline-flex;
+    flex: none;
+    height: 2.9rem;
+    justify-content: center;
+    width: 2.9rem;
+  }
+}
+
+.ds-pill {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  display: inline-block;
+  font-family: var(--ds-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.15rem 0.7rem;
+
+  &--ok {
+    background: var(--ds-green-soft);
+    border-color: rgba(34, 197, 94, 0.45);
+    color: var(--ds-green-text);
+  }
+  &--low {
+    background: var(--ds-orange-soft);
+    border-color: rgba(245, 158, 11, 0.45);
+    color: var(--ds-orange);
+  }
+  &--out {
+    background: var(--ds-red-soft);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: var(--ds-red);
+  }
+}
+
+.ds-expiry {
+  &--soon {
+    color: var(--ds-orange);
+  }
+  &--expired {
+    color: var(--ds-red);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ds-filters__grid {
+    grid-template-columns: 1fr;
+  }
+}

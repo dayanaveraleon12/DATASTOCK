@@ -1,0 +1,201 @@
+// ============================================================================
+// Pantalla de inicio de sesión: panel de marca a la izquierda + formulario
+// ============================================================================
+
+.ds-login {
+  display: grid;
+  grid-template-columns: minmax(20rem, 5fr) 7fr;
+  min-height: 100vh;
+
+  &__brand {
+    background: var(--ds-surface);
+    border-right: 1px solid var(--ds-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+  }
+
+  &__logo {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ds-text-strong);
+
+    .ds-sidebar__logo {
+      height: 2.9rem;
+      width: 2.9rem;
+    }
+  }
+
+  &__pitch {
+    margin-top: 3rem;
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.2;
+      margin: 0 0 1rem;
+    }
+    p {
+      color: var(--ds-muted);
+      font-size: 1.02rem;
+      line-height: 1.6;
+      max-width: 28rem;
+    }
+  }
+
+  &__points {
+    color: var(--ds-muted);
+    list-style: none;
+    margin: auto 0 0;
+    padding: 0;
+
+    li {
+      align-items: center;
+      display: flex;
+      gap: 0.65rem;
+      margin-top: 0.7rem;
+    }
+    li::before {
+      background: var(--ds-green-text);
+      border-radius: 999px;
+      content: '';
+      height: 0.5rem;
+      width: 0.5rem;
+    }
+  }
+
+  &__panel {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  &__card {
+    width: 100%;
+    max-width: 32.8rem;
+
+    h2 {
+      font-size: 1.75rem;
+      margin: 0;
+    }
+    > p {
+      color: var(--ds-muted);
+      margin: 0.25rem 0 2rem;
+    }
+  }
+
+  &__field {
+    margin-bottom: 1.25rem;
+    .form-control {
+      padding: 0.85rem 1rem;
+    }
+  }
+
+  &__password {
+    position: relative;
+    .form-control {
+      padding-right: 3rem;
+    }
+    button {
+      align-items: center;
+      background: transparent;
+      border: 0;
+      color: var(--ds-muted);
+      display: inline-flex;
+      height: 100%;
+      justify-content: center;
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 3rem;
+      &:hover {
+        color: var(--ds-text-strong);
+      }
+    }
+  }
+
+  &__submit {
+    padding: 0.8rem 1rem;
+    width: 100%;
+  }
+
+  &__forgot {
+    color: var(--ds-muted);
+    display: block;
+    font-weight: 400;
+    margin: 1.1rem 0 1.5rem;
+    text-align: center;
+    &:hover {
+      color: var(--ds-text-strong);
+    }
+  }
+
+  &__demo {
+    border-top: 1px solid var(--ds-border);
+    padding-top: 1.5rem;
+
+    h3 {
+      color: var(--ds-muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      margin: 0 0 0.9rem;
+      text-transform: uppercase;
+    }
+
+    &-grid {
+      display: grid;
+      gap: 0.6rem;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    button {
+      background: var(--ds-surface-2);
+      border: 0;
+      border-radius: var(--ds-radius-sm);
+      color: var(--ds-text-strong);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.85rem 1rem;
+      text-align: left;
+      transition: filter 0.15s ease;
+      &:hover {
+        filter: brightness(1.12);
+      }
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .ds-login {
+    grid-template-columns: 1fr;
+
+    &__brand {
+      border-bottom: 1px solid var(--ds-border);
+      border-right: 0;
+      padding: 1.25rem;
+    }
+    &__pitch {
+      margin-top: 1.25rem;
+    }
+    &__points {
+      display: none;
+    }
+    &__panel {
+      padding: 2rem 1.25rem 3rem;
+    }
+  }
+}
+
+// Páginas públicas que no son el login (registro / recuperar contraseña):
+// se muestran centradas en una tarjeta
+.ds-public .ds-public-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  margin: 3rem auto;
+  max-width: 34rem;
+  padding: 2rem;
+}

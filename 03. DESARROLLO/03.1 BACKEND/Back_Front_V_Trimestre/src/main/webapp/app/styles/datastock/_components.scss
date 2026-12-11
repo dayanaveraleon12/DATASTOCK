@@ -1,0 +1,327 @@
+// ============================================================================
+// Componentes de Bootstrap con el look DataStock
+// (tarjetas, tablas, formularios, botones, insignias, alertas, modales...)
+// ============================================================================
+
+// ---------- Tarjetas ----------
+.card {
+  --bs-card-bg: var(--ds-surface);
+  --bs-card-border-color: var(--ds-border);
+  --bs-card-cap-bg: transparent;
+  border-radius: var(--ds-radius);
+  color: var(--ds-text);
+}
+
+// ---------- Botones ----------
+.btn {
+  --bs-btn-border-radius: var(--ds-radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn-primary,
+.btn-success {
+  --bs-btn-bg: var(--ds-green);
+  --bs-btn-border-color: var(--ds-green);
+  --bs-btn-hover-bg: var(--ds-green-hover);
+  --bs-btn-hover-border-color: var(--ds-green-hover);
+  --bs-btn-active-bg: var(--ds-green-hover);
+  --bs-btn-active-border-color: var(--ds-green-hover);
+  --bs-btn-disabled-bg: var(--ds-green);
+  --bs-btn-disabled-border-color: var(--ds-green);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+}
+
+// Botones "secundarios": gris azulado, como "Revisar Solicitud" o "Historial"
+.btn-info,
+.btn-secondary,
+.btn-outline-secondary,
+.btn-light {
+  --bs-btn-bg: var(--ds-surface);
+  --bs-btn-border-color: var(--ds-border);
+  --bs-btn-color: var(--ds-text);
+  --bs-btn-hover-bg: var(--ds-surface-hover);
+  --bs-btn-hover-border-color: var(--ds-muted);
+  --bs-btn-hover-color: var(--ds-text-strong);
+  --bs-btn-active-bg: var(--ds-surface-2);
+  --bs-btn-active-border-color: var(--ds-muted);
+  --bs-btn-active-color: var(--ds-text-strong);
+  --bs-btn-disabled-bg: var(--ds-surface);
+  --bs-btn-disabled-border-color: var(--ds-border);
+  --bs-btn-disabled-color: var(--ds-muted);
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--ds-red-soft);
+  --bs-btn-border-color: rgba(239, 68, 68, 0.45);
+  --bs-btn-color: var(--ds-red);
+  --bs-btn-hover-bg: var(--ds-red);
+  --bs-btn-hover-border-color: var(--ds-red);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--ds-red);
+  --bs-btn-active-border-color: var(--ds-red);
+  --bs-btn-active-color: #fff;
+  --bs-btn-disabled-bg: var(--ds-red-soft);
+  --bs-btn-disabled-border-color: transparent;
+  --bs-btn-disabled-color: var(--ds-red);
+}
+
+.btn-link {
+  color: var(--ds-green-text);
+  &:hover {
+    color: var(--ds-green-text);
+    text-decoration: underline;
+  }
+}
+
+.btn-close {
+  filter: invert(0.75);
+}
+[data-theme='light'] .btn-close {
+  filter: none;
+}
+
+// ---------- Formularios ----------
+.form-label,
+label {
+  color: var(--ds-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--ds-input-bg);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-text);
+  padding: 0.6rem 0.85rem;
+
+  &::placeholder {
+    color: var(--ds-muted);
+    opacity: 0.8;
+  }
+
+  &:focus {
+    background-color: var(--ds-input-bg);
+    border-color: var(--ds-green);
+    box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.22);
+    color: var(--ds-text);
+  }
+
+  &:disabled,
+  &[readonly] {
+    background-color: var(--ds-surface-hover);
+    color: var(--ds-muted);
+    opacity: 1;
+  }
+}
+
+.form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.form-check-input {
+  background-color: var(--ds-input-bg);
+  border-color: var(--ds-border);
+  &:checked {
+    background-color: var(--ds-green);
+    border-color: var(--ds-green);
+  }
+  &:focus {
+    border-color: var(--ds-green);
+    box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.22);
+  }
+}
+
+.input-group-text {
+  background: var(--ds-surface-2);
+  border-color: var(--ds-border);
+  color: var(--ds-muted);
+}
+
+.invalid-feedback,
+.text-danger {
+  color: var(--ds-red) !important;
+}
+
+// ---------- Tablas ----------
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ds-text);
+  --bs-table-border-color: var(--ds-border-soft);
+  --bs-table-striped-bg: transparent;
+  --bs-table-striped-color: var(--ds-text);
+  --bs-table-hover-bg: var(--ds-surface-hover);
+  --bs-table-hover-color: var(--ds-text);
+  margin-bottom: 0;
+  vertical-align: middle;
+
+  > thead > tr > th {
+    background: var(--ds-surface-2);
+    border-bottom: 0;
+    color: var(--ds-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.85rem 1rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  > tbody > tr > td {
+    padding: 0.95rem 1rem;
+  }
+
+  > tbody > tr:last-child > td {
+    border-bottom: 0;
+  }
+}
+
+// La tabla vive dentro de una tarjeta redondeada
+.table-responsive,
+.ds-table-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  overflow-x: auto;
+
+  .table-responsive {
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+// ---------- Insignias ----------
+.badge {
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.35em 0.75em;
+}
+.badge.bg-info {
+  background: var(--ds-blue-soft) !important;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  color: var(--ds-blue) !important;
+}
+.badge.bg-success {
+  background: var(--ds-green-soft) !important;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: var(--ds-green-text) !important;
+}
+.badge.bg-warning {
+  background: var(--ds-orange-soft) !important;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: var(--ds-orange) !important;
+}
+.badge.bg-danger {
+  background: var(--ds-red-soft) !important;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: var(--ds-red) !important;
+}
+
+// ---------- Alertas ----------
+.alert {
+  border-radius: var(--ds-radius-sm);
+  border-width: 1px;
+  &.alert-success {
+    background: var(--ds-green-soft);
+    border-color: rgba(34, 197, 94, 0.4);
+    color: var(--ds-green-text);
+  }
+  &.alert-warning {
+    background: var(--ds-orange-soft);
+    border-color: rgba(245, 158, 11, 0.4);
+    color: var(--ds-orange);
+  }
+  &.alert-danger {
+    background: var(--ds-red-soft);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: var(--ds-red);
+  }
+  &.alert-info {
+    background: var(--ds-blue-soft);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: var(--ds-blue);
+  }
+  a,
+  .alert-link {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+// ---------- Modales ----------
+.modal-content {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  color: var(--ds-text);
+  box-shadow: var(--ds-shadow);
+}
+.modal-header,
+.modal-footer {
+  border-color: var(--ds-border);
+}
+.modal-backdrop {
+  --bs-backdrop-bg: #020617;
+}
+
+// ---------- Menús desplegables ----------
+.dropdown-menu {
+  --bs-dropdown-bg: var(--ds-surface);
+  --bs-dropdown-border-color: var(--ds-border);
+  --bs-dropdown-link-color: var(--ds-text);
+  --bs-dropdown-link-hover-bg: var(--ds-surface-hover);
+  --bs-dropdown-link-hover-color: var(--ds-text-strong);
+  --bs-dropdown-link-active-bg: var(--ds-green-soft);
+  --bs-dropdown-link-active-color: var(--ds-green-text);
+  --bs-dropdown-border-radius: var(--ds-radius-sm);
+  box-shadow: var(--ds-shadow);
+}
+
+// ---------- Paginación ----------
+.pagination {
+  --bs-pagination-bg: var(--ds-surface);
+  --bs-pagination-border-color: var(--ds-border);
+  --bs-pagination-color: var(--ds-text);
+  --bs-pagination-hover-bg: var(--ds-surface-hover);
+  --bs-pagination-hover-border-color: var(--ds-border);
+  --bs-pagination-hover-color: var(--ds-text-strong);
+  --bs-pagination-active-bg: var(--ds-green);
+  --bs-pagination-active-border-color: var(--ds-green);
+  --bs-pagination-disabled-bg: var(--ds-surface);
+  --bs-pagination-disabled-border-color: var(--ds-border);
+  --bs-pagination-disabled-color: var(--ds-muted);
+  --bs-pagination-focus-bg: var(--ds-surface-hover);
+  --bs-pagination-focus-color: var(--ds-text-strong);
+}
+
+// ---------- Avisos (react-toastify) ----------
+.Toastify__toast {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-text);
+  font-family: var(--ds-font);
+}
+.Toastify__close-button {
+  color: var(--ds-muted);
+}
+
+// ---------- Barra de carga superior ----------
+.loading-bar {
+  height: 3px;
+  z-index: 1100;
+}
+
+// ---------- Fuerza de contraseña ----------
+#strengthBar {
+  margin-top: 0.4rem;
+}

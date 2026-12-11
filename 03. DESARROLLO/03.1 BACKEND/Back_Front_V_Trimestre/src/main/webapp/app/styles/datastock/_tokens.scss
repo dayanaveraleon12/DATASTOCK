@@ -1,0 +1,68 @@
+// ============================================================================
+// DataStock · Tokens de diseño
+// Todos los colores, fuentes y medidas del diseño viven aquí.
+// Tema oscuro = por defecto. Tema claro = [data-theme='light'].
+// ============================================================================
+
+:root {
+  // Tipografía
+  --ds-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  // Medidas
+  --ds-sidebar-w: 17.5rem;
+  --ds-topbar-h: 4rem;
+  --ds-radius-sm: 0.5rem;
+  --ds-radius: 0.75rem;
+  --ds-radius-lg: 1rem;
+
+  // Colores de acento (iguales en ambos temas)
+  --ds-green: #16a34a;
+  --ds-green-hover: #15803d;
+  --ds-green-text: #22c55e;
+  --ds-blue: #3b82f6;
+  --ds-purple: #8b5cf6;
+  --ds-orange: #f59e0b;
+  --ds-red: #ef4444;
+  --ds-cyan: #06b6d4;
+
+  // Tema oscuro
+  --ds-bg: #0c1424;
+  --ds-surface: #1e293b;
+  --ds-surface-2: #334155;
+  --ds-surface-hover: #273449;
+  --ds-border: #334155;
+  --ds-border-soft: #2a3649;
+  --ds-text: #f1f5f9;
+  --ds-text-strong: #ffffff;
+  --ds-muted: #94a3b8;
+  --ds-input-bg: #1e293b;
+  --ds-green-soft: rgba(34, 197, 94, 0.14);
+  --ds-blue-soft: rgba(59, 130, 246, 0.16);
+  --ds-orange-soft: rgba(245, 158, 11, 0.16);
+  --ds-red-soft: rgba(239, 68, 68, 0.16);
+  --ds-purple-soft: rgba(139, 92, 246, 0.18);
+  --ds-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --ds-bg: #f1f5f9;
+  --ds-surface: #ffffff;
+  --ds-surface-2: #e2e8f0;
+  --ds-surface-hover: #f1f5f9;
+  --ds-border: #dbe3ee;
+  --ds-border-soft: #e8eef6;
+  --ds-text: #0f172a;
+  --ds-text-strong: #020617;
+  --ds-muted: #64748b;
+  --ds-input-bg: #ffffff;
+  --ds-green-text: #15803d;
+  --ds-green-soft: rgba(22, 163, 74, 0.12);
+  --ds-blue-soft: rgba(59, 130, 246, 0.12);
+  --ds-orange-soft: rgba(245, 158, 11, 0.16);
+  --ds-red-soft: rgba(239, 68, 68, 0.12);
+  --ds-purple-soft: rgba(139, 92, 246, 0.12);
+  --ds-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+  color-scheme: light;
+}
